@@ -1,0 +1,8 @@
+{
+  "name": "airflix-onetouchtv-provider",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check catalog.js && node --check posts.js && node --check meta.js && node --check episodes.js && node --check stream.js"
+  }
+}
