@@ -5,8 +5,15 @@ function decode(value) {
     .replace(/&#0?39;|&apos;/g, "'").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 function metaTag(html, key) {
-  const re = new RegExp('<meta[^>]+(?:property|name)=["\\']' + key + '["\\'][^>]+content=["\\']([^"\\']*)["\\']', "i");
-  return decode(String(html || "").match(re)?.[1] || "");
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    const re = /([a-zA-Z:-]+)\s*=\s*["']([^"']*)["']/g;
+    let match;
+    while ((match = re.exec(tag))) attrs[match[1].toLowerCase()] = match[2];
+    if ((attrs.property || attrs.name || "").toLowerCase() === key.toLowerCase()) return decode(attrs.content || "");
+  }
+  return "";
 }
 function titleFrom(html) { return decode(String(html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || ""); }
 async function getMeta({ link, providerContext }) {
