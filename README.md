@@ -1,19 +1,18 @@
 # AirFlix OneTouchTV Provider
 
-Independent AirFlix provider adapter for the public catalogue at https://onetouchtv.vip/.
+Independent AirFlix catalogue adapter for https://onetouchtv.vip/.
 
-## Initial implementation (0.1.0)
+## Catalogue-first implementation
 
-- Provider manifest and AirFlix module exports.
-- Catalogue sections: Recent, K-Drama, C-Drama and Movies.
+- Catalogue sections: Recent Drama, K-Drama, C-Drama, Ongoing and Movies.
 - Search adapter.
-- Title metadata adapter.
-- Episode-list adapter.
-- Guarded direct-media hand-off for MP4, HLS and DASH URLs explicitly supplied by an authorized source.
+- Poster/title card parsing with same-site URL validation.
+- Title metadata and episode-list adapters.
+- Pagination parameter support (requires live AirFlix validation).
 
 ## Playback and rights
 
-OnetouchTV's disclaimer describes it as an indexing service and says video files are hosted by third-party services. This adapter does not extract, proxy, decrypt, or bypass third-party video hosts or DRM. The stream module accepts only direct media URLs supplied by an authorized source. Obtain confirmation of distribution/playback rights before adding any host-specific resolver.
+This phase is catalogue-only. It does not resolve, extract, proxy, decrypt, or bypass third-party video hosts or DRM. Playback will be assessed separately and only direct media URLs supplied by an authorized source may be handed to AirFlix. Confirm distribution/playback rights before adding any host-specific resolver.
 
 ## AirFlix module contract
 
@@ -21,8 +20,8 @@ OnetouchTV's disclaimer describes it as an indexing service and says video files
 - `posts.js`: `getPosts`, `getSearchPosts`
 - `meta.js`: `getMeta`
 - `episodes.js`: `getEpisodes`
-- `stream.js`: `getStream`
+- `stream.js`: guarded direct-media hand-off only
 
-## Test status and limitations
+## Validation status
 
-The module exports follow the existing AirFlix provider layout, but this first scaffold has not yet been run inside the AirFlix sandbox. Live HTML selectors, search pagination, metadata mapping, episode extraction and playback hand-off require an end-to-end test in AirFlix before being marked production-ready.
+The catalogue adapters have been updated against the publicly visible OneTouchTV sections. The module has not yet been executed inside the AirFlix sandbox; selectors, pagination, metadata mapping and episode extraction still require an in-app end-to-end test before production use.
